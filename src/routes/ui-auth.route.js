@@ -45,7 +45,11 @@ router.post("/account", requireAuthUI, async (req, res) => {
       user.name = name;
       user.email = email;
       await user.save();
-      return res.redirect("/auth/account");
+      return res.render("account", {
+        user,
+        error: null,
+        success: "Account information saved successfully.",
+      });
     } else if (action === "send-verify-otp") {
       await sendVerifyOtpService(req.userId);
       return res.render("account", {
