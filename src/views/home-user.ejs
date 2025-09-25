@@ -1,0 +1,81 @@
+<!-- layout handled by express-ejs-layouts -->
+<%- include('partials/auth-navbar') %>
+<section class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card shadow-lg border-0 mb-4">
+        <div class="card-body p-5 text-center">
+          <h1 class="display-4 fw-bold mb-3">Welcome to TodoPro</h1>
+          <h2 class="mb-3 fw-semibold text-success">
+            Hello, <%= user.name %>!
+          </h2>
+          <p class="mb-4 text-muted">
+            You are logged in as <strong><%= user.email %></strong>.
+          </p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title fw-bold text-primary mb-3">Your Tasks</h3>
+              <p class="mb-2">View, add, and manage your todos easily.</p>
+              <a href="/todos" class="btn btn-primary">Go to Dashboard</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card h-100 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title fw-bold text-primary mb-3">Quick Links</h3>
+              <ul class="list-unstyled mb-3">
+                <li>
+                  <a
+                    href="/auth/account"
+                    class="fw-semibold text-decoration-none"
+                    >Profile Settings</a
+                  >
+                </li>
+                <li>
+                  <a href="/todos" class="fw-semibold text-decoration-none"
+                    >My Todos</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="/auth/logout"
+                    class="fw-semibold text-decoration-none"
+                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                    >Logout</a
+                  >
+                </li>
+              </ul>
+              <form
+                id="logout-form"
+                action="/auth/logout"
+                method="POST"
+                style="display: none"
+              ></form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-4">
+        <div class="col-12">
+          <div class="card shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title fw-bold text-primary mb-3">
+                About this App
+              </h3>
+              <p class="mb-0">
+                TodoPro helps you organize, track, and complete your daily tasks
+                with ease. Secure, fast, and beautifully designed for all
+                devices.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

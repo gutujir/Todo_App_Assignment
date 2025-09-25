@@ -1,0 +1,16 @@
+<header class="todo-header bg-white border-bottom shadow-sm mb-4 sticky-top">
+  <nav class="container py-3">
+    <div
+      class="d-flex flex-column flex-md-row justify-content-center justify-content-md-between align-items-center gap-3"
+    >
+      <a href="/" class="app-name text-decoration-none mb-2 mb-md-0">TodoPro</a>
+      <div class="d-flex align-items-center gap-3">
+        <a href="/" class="nav-link fw-semibold">Home</a>
+        <a href="/auth/account" class="nav-link fw-semibold">Profile</a>
+        <form class="logout-form m-0" action="/auth/logout" method="POST">
+          <button class="logout-btn" type="submit">Logout</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+</header>
