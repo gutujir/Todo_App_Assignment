@@ -1,0 +1,61 @@
+
+<!-- layout handled by express-ejs-layouts -->
+<% if (typeof title === 'undefined') { title = 'My Todos - Todo App'; } %>
+
+<%- include('partials/auth-navbar') %>
+
+<main class="todo-dashboard">
+  <section class="add-todo-section">
+    <h2 class="section-title">Add New Task</h2>
+    <form class="todo-form" action="/todos/add" method="POST">
+      <input class="todo-title-input" type="text" name="title" placeholder="Task title" required />
+      <textarea class="todo-desc-textarea" name="description" placeholder="Description (optional)"></textarea>
+      <button type="submit" class="add-btn">Add Task</button>
+    </form>
+  </section>
+
+  <section class="filter-section">
+    <form class="filter-form" action="/todos" method="GET">
+      <label for="status" class="filter-label">Filter:</label>
+      <select id="status" name="status" onchange="this.form.submit()">
+        <option value="">All</option>
+        <option value="pending" <%= status === 'pending' ? 'selected' : '' %>>Pending</option>
+        <option value="completed" <%= status === 'completed' ? 'selected' : '' %>>Completed</option>
+        <option value="deleted" <%= status === 'deleted' ? 'selected' : '' %>>Deleted</option>
+      </select>
+    </form>
+  </section>
+
+  <section class="tasks-section">
+    <h2 class="section-title">My Tasks</h2>
+    <% const visibleTodos = todos.filter(todo => todo.status !== 'deleted'); %>
+    <% if (visibleTodos.length === 0) { %>
+      <div class="no-todos">No tasks found.</div>
+    <% } else { %>
+      <div class="todo-list-grid">
+        <% visibleTodos.forEach(todo => { %>
+          <div class="todo-card">
+            <div class="todo-main">
+              <div class="todo-title"><%= todo.title %></div>
+              <% if (todo.description) { %>
+                <div class="todo-desc"><%= todo.description %></div>
+              <% } %>
+            </div>
+            <div class="todo-meta">
+              <span class="todo-status <%= todo.status %>"><%= todo.status.charAt(0).toUpperCase() + todo.status.slice(1) %></span>
+              <% if (todo.status !== 'completed') { %>
+                <form class="inline-form" action="/todos/<%= todo._id %>/status?_method=PATCH" method="POST">
+                  <input type="hidden" name="status" value="completed" />
+                  <button type="submit" class="btn btn-success btn-sm complete-btn">Mark Completed</button>
+                </form>
+              <% } %>
+              <form class="inline-form" action="/todos/<%= todo._id %>?_method=DELETE" method="POST" onsubmit="return confirm('Are you sure you want to delete this task?');">
+                <button class="btn btn-danger btn-sm ms-2" type="submit">Delete</button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </section>
+</main>
