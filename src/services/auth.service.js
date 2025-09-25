@@ -86,7 +86,12 @@ export const sendVerifyOtpService = async (userId) => {
     to: user.email,
     ...emailTemplates.verifyOtp({ name: user.name, otp }),
   };
-  await transporter.sendMail(mailOptions);
+  try {
+    await transporter.sendMail(mailOptions);
+  } catch (err) {
+    console.error("OTP email send error:", err);
+    throw new Error("Failed to send OTP email: " + err.message);
+  }
 };
 
 // VERIFY EMAIL SERVICE
@@ -123,7 +128,12 @@ export const sendPasswordResetOtpService = async (email) => {
     to: user.email,
     ...emailTemplates.passwordResetOtp({ name: user.name, otp }),
   };
-  await transporter.sendMail(mailOptions);
+  try {
+    await transporter.sendMail(mailOptions);
+  } catch (err) {
+    console.error("Password reset OTP email send error:", err);
+    throw new Error("Failed to send password reset OTP email: " + err.message);
+  }
 };
 
 // RESET PASSWORD SERVICE
